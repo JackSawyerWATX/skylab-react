@@ -122,7 +122,7 @@ const ThreeScene = forwardRef(({ isPaused, isScreensaver, onReady }, ref) => {
       normalMap: loadMap('earth-normal.jpg'),
       normalScale: new THREE.Vector2(0.35, 0.35),
       specularMap: loadMap('earth-specular.jpg'),
-      specular: new THREE.Color(0x667c91),
+      specular: new THREE.Color(0x667c91).multiplyScalar(0.05),
       shininess: 28
     })
     const earth = new THREE.Mesh(new THREE.SphereGeometry(10, 256, 128), earthMat)
@@ -142,7 +142,7 @@ const ThreeScene = forwardRef(({ isPaused, isScreensaver, onReady }, ref) => {
       }
       earthMat.map = following && detailReady ? detailedTexture : overviewTexture
       // Keep sun glitter from washing out the terrain during close tracking.
-      earthMat.specular.setHex(following ? 0x263748 : 0x667c91)
+      earthMat.specular.setHex(following ? 0x263748 : 0x667c91).multiplyScalar(following ? 1 : 0.05)
     }
     earth.receiveShadow = true
     earthGroup.add(earth)
